@@ -7,3 +7,6 @@ spring:
 
 server:
   port: 8080
+
+weather:
+  api_key: 4120b80070fb800640e634c09ed65f03
