@@ -14,15 +14,16 @@ import java.util.Map;
 public class AppCache {
 
     public enum keys{
-        WEATHER_API;
+        WEATHER_API
     }
-    public Map<String, String> appCache = new HashMap<>();
+    public Map<String, String> appCache;
 
     @Autowired
     private ConfigJournalAppRepo configJournalAppRepo;
 
     @PostConstruct
     public void init(){
+        appCache = new HashMap<>();
         List<ConfigJournalAppEntity> all = configJournalAppRepo.findAll();
         for(ConfigJournalAppEntity configJournalAppEntity: all){
             appCache.put(configJournalAppEntity.getKey(), configJournalAppEntity.getValue());
