@@ -1,5 +1,7 @@
 package journalapp.entity;
 
+
+import journalapp.enums.Sentiments;
 import lombok.Getter;
 import lombok.Setter;
 import org.bson.types.ObjectId;
@@ -18,4 +20,5 @@ public class JournalEntry {
     private String title;
     private String content;
     private LocalDateTime date;
+    private Sentiments sentiment;
 }
