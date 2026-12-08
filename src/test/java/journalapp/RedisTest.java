@@ -12,9 +12,8 @@ public class RedisTest {
 
     @Test
     public void testRedis(){
-        redisTemplate.opsForValue().set("test", "bhavik@gmail.com");
-        Object email = redisTemplate.opsForValue().get("salary");
-        redisTemplate.delete("salary");
+        redisTemplate.opsForValue().set("email", "bhavik@gmail.com");
+        Object email = redisTemplate.opsForValue().get("email");
         int a = 1;
     }
 }

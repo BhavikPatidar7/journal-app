@@ -5,6 +5,7 @@ import journalapp.entity.User;
 import journalapp.services.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,6 +23,7 @@ public class PublicController {
         log.info("info log");
         log.warn("warning");
         log.error("error");
+
         return "OK";
     }
 
