@@ -17,7 +17,7 @@ public class WeatherController {
     private WeatherService weatherService;
     @GetMapping("/current")
     public ResponseEntity<?> getWeather(){
-        WeatherResponse response = weatherService.getWeather("Mumbai");
+        WeatherResponse response = weatherService.getWeather("Indore");
 
         if(response != null){
             return new ResponseEntity<>("feels Like: " + response.getCurrent().getFeelsLike(), HttpStatus.OK);
