@@ -25,6 +25,7 @@ public class WeatherService {
     @Autowired
     private  RestTemplate restTemplate;
 
+
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 
