@@ -1,0 +1,12 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URL}
+      database: journal
+      auto-index-creation: true
+
+server:
+  port: 8081
+
+weather:
+  api_key: ${WEATHER_API}
