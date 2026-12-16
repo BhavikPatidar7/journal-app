@@ -1,5 +1,6 @@
 package journalapp.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import journalapp.entity.User;
 import journalapp.reposetory.UserRepositoryImpl;
 import journalapp.services.EmailService;
@@ -14,6 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/email")
+@Tag(name="Email Api")
 public class EmailController {
 
     @Autowired

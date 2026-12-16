@@ -1,5 +1,7 @@
 package journalapp.controller;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+import journalapp.dto.UserDto;
 import journalapp.entity.User;
 
 import journalapp.services.UserDetailsServiceImpl;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("public")
 @Slf4j
+@Tag(name = "Public Api")
 public class PublicController {
     @Autowired
     private UserService userService;
@@ -42,12 +45,20 @@ public class PublicController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<User> creat(@RequestBody User user) {
+    public ResponseEntity<User> creat(@RequestBody UserDto userData) {
+        User user = new User();
+        user.setUserName(userData.getUserName());
+        user.setPassword(userData.getPassword());
+        user.setEmail(userData.getEmail());
+        user.setSentimentAnalysis(userData.isSentimentAnalysis());
         return userService.create(user);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody User user){
+    public ResponseEntity<String> login(@RequestBody UserDto userData){
+        User user = new User();
+        user.setUserName(userData.getUserName());
+        user.setPassword(userData.getPassword());
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUserName(), user.getPassword()));
             UserDetails userDetail = userDetailsService.loadUserByUsername(user.getUserName());

@@ -1,6 +1,9 @@
 package journalapp.controller;
 
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import journalapp.dto.JournalEntryDto;
 import journalapp.entity.JournalEntry;
 import journalapp.services.JournalEntryService;
 import org.bson.types.ObjectId;
@@ -15,6 +18,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("journal")
+@Tag(name = "Journal Entries")
 public class JournalEntryController {
 
     @Autowired
@@ -22,6 +26,7 @@ public class JournalEntryController {
 
 
     @GetMapping("/getAll")
+    @Operation(summary = "Get All Your Journal Entries")
     public ResponseEntity<List<JournalEntry>> getAll() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String name = authentication.getName();
@@ -29,29 +34,46 @@ public class JournalEntryController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntry entry) {
+    @Operation(summary = "Create Your Journal Entry")
+    public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntryDto entryData) {
+        JournalEntry entry = new JournalEntry();
+        entry.setTitle(entryData.getTitle());
+        entry.setContent(entryData.getContent());
+        if(entryData.getSentiment()!=null){
+            entry.setSentiment(entryData.getSentiment());
+        }
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String name = authentication.getName();
         return journalEntryService.createEntry(entry, name);
     }
 
-    @GetMapping("id/{id}")
-    public ResponseEntity<?> getById(@PathVariable ObjectId id) {
+    @GetMapping("id/{journalEntryId}")
+    @Operation(summary = "Gey Your Journal Entry By Id")
+    public ResponseEntity<?> getById(@PathVariable String journalEntryId) {
+        ObjectId id = new ObjectId(journalEntryId);
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String user = authentication.getName();
 //        ResponseEntity<JournalEntry> journalEntry =  journalEntryService.findById(id, user);
         return journalEntryService.findById(id, user);
     }
 
-    @DeleteMapping("id/{id}")
-    public ResponseEntity<?> deleteEntry(@PathVariable ObjectId id) {
+    @DeleteMapping("id/{journalEntryId}")
+    @Operation(summary = "Delete your journal Entry")
+    public ResponseEntity<?> deleteEntry(@PathVariable String journalEntryId) {
+        ObjectId id = new ObjectId(journalEntryId);
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String name = authentication.getName();
         return journalEntryService.deleteEntry(id, name);
     }
 
-    @PutMapping("id/{id}")
-    public ResponseEntity<JournalEntry> updateEntry(@PathVariable ObjectId id, @RequestBody JournalEntry newEntry) {
+    @PutMapping("id/{journalEntryId}")
+    @Operation(summary = "Update your journal entry")
+    public ResponseEntity<JournalEntry> updateEntry(@PathVariable String journalEntryId, @RequestBody JournalEntryDto newEntryData) {
+        JournalEntry newEntry = new JournalEntry();
+        newEntry.setTitle(newEntryData.getTitle());
+        newEntry.setContent(newEntryData.getContent());
+        newEntry.setSentiment(newEntryData.getSentiment());
+        ObjectId id = new ObjectId(journalEntryId);
         return journalEntryService.updateEntry(id, newEntry);
     }
 }

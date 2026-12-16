@@ -2,6 +2,7 @@ package journalapp.services;
 
 import journalapp.entity.User;
 import journalapp.reposetory.UserRepo;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Component
+@Slf4j
 public class UserService {
 
     @Autowired
@@ -45,6 +47,7 @@ public class UserService {
             userRepo.save(user);
             return new ResponseEntity<>(user, HttpStatus.CREATED);
         } catch (Exception e) {
+            log.error("an expection occure", e);
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }
